@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Fourteen independently installable plugins originally built for Flux, the SystemHalt IRC bot.
+Fifteen independently installable plugins originally built for Flux, the SystemHalt IRC bot.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ Fourteen independently installable plugins originally built for Flux, the System
 | [FluxWeather](FluxWeather/) | `!w`, `!fc`, `!hfc`, `!aq`, `!sun`, `!alerts` | Weather, forecasts, air quality, daylight, and U.S. NOAA/NWS alerts. |
 | [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
 | [Loto](Loto/) | `!loto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
+| [Markets](Markets/) | `!stock`, `!market`, `!markets`, `!futures` | Stock quotes, indexes, and U.S. equity index futures. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
 | [Quake](Quake/) | `!quake` | Three most recent worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
 | [Tz](Tz/) | `!tz` | Look up a city's local time or convert between cities and IANA time zones. City lookups use Open-Meteo geocoding. |
@@ -46,6 +47,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load FluxWeather
 !load Exchange
 !load Loto
+!load Markets
 !load PhoneLookup
 !load Geomag
 !load Quake
@@ -88,7 +90,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!phone GB 020 7946 0958` | Look up offline numbering-plan data and reply by notice. |
 | `!phone live +1 202-555-0142` | Request NumLookup data in an enabled channel or by private message as the bot owner. |
 
-See [FluxWeather's guide](FluxWeather/) for weather command examples, dependencies, and provider configuration.
+See the [FluxWeather guide](FluxWeather/) for weather setup and the [Markets guide](Markets/) for stock, index, and futures examples and provider configuration.
 
 ## Optional provider setup
 
