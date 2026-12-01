@@ -1,16 +1,18 @@
 # Limnoria Plugins
 
-Fifteen independently installable plugins originally built for Flux, the SystemHalt IRC bot.
+Sixteen independently installable plugins originally built for Flux, the SystemHalt IRC bot.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
+| [BatchedRSS](BatchedRSS/) | `!batchedrss` | Fetch RSS and Atom feeds and announce headlines in paced batches on configured IRC networks. |
 | [Cocktail](Cocktail/) | `!cocktail` | Find a recipe by name or get a random recipe from TheCocktailDB. |
 | [DomainWhois](DomainWhois/) | `!dwhois` | Look up public domain registration records using IANA's RDAP directory and registry services. |
 | [Econ](Econ/) | `!econ` | Look up the latest or historical U.S. GDP, inflation, and jobs figures from FRED. |
 | [Evil](Evil/) | `!evil` | Post a random English roast from Evil Insult Generator, with built-in fallback lines. |
 | [Exchange](Exchange/) | `!fx` | Convert currencies using ECB reference rates and list supported currency codes. |
 | [FluxWeather](FluxWeather/) | `!w`, `!fc`, `!hfc`, `!aq`, `!sun`, `!alerts` | Weather, forecasts, air quality, daylight, and U.S. NOAA/NWS alerts. |
-| [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
+| [Geomag](Geomag/) | `!batchedrss health` | Show feed health. See the [BatchedRSS guide](BatchedRSS/) for setup and subscription commands. |
+| `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
 | [Loto](Loto/) | `!loto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
 | [Markets](Markets/) | `!stock`, `!market`, `!markets`, `!futures` | Stock quotes, indexes, and U.S. equity index futures. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
@@ -36,6 +38,7 @@ Each folder must remain directly inside a plugin directory. For example, Limnori
 Sign in as the bot owner and load the plugins you copied. These examples use `!` as the command prefix. Use the prefix configured on your bot.
 
 ```text
+!load BatchedRSS
 !load Cocktail
 !load DomainWhois
 !load Econ
@@ -139,4 +142,4 @@ When reporting a problem, include the plugin name, the command you tried, your P
 
 ## License
 
-Most plugins use the [MIT license](LICENSE). FluxWeather retains the [upstream BSD 3-Clause license](FluxWeather/LICENSE). Data providers publish their own terms for their services and data.
+Most plugins use the [MIT license](LICENSE). [BatchedRSS](BatchedRSS/LICENSE) and [FluxWeather](FluxWeather/LICENSE) retain their upstream BSD 3-Clause licenses. Data providers publish their own terms for their services and data.
