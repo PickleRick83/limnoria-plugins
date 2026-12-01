@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Thirteen independently installable plugins originally built for Flux, the SystemHalt IRC bot.
+Fourteen independently installable plugins originally built for Flux, the SystemHalt IRC bot.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ Thirteen independently installable plugins originally built for Flux, the System
 | `!econ jobs 2024-06` | Show unemployment, nonfarm payrolls, and the monthly payroll change where available. |
 | `!evil` | Post a random English roast from Evil Insult Generator, with built-in fallback lines. |
 | [Exchange](Exchange/) | `!fx` | Convert currencies using ECB reference rates and list supported currency codes. |
+| [FluxWeather](FluxWeather/) | `!w`, `!fc`, `!hfc`, `!aq`, `!sun`, `!alerts` | Weather, forecasts, air quality, daylight, and U.S. NOAA/NWS alerts. |
 | [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
 | [Loto](Loto/) | `!loto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
@@ -42,6 +43,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load DomainWhois
 !load Econ
 !load Evil
+!load FluxWeather
 !load Exchange
 !load Loto
 !load PhoneLookup
@@ -85,6 +87,8 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!loto powerball` | Show the latest Powerball draw. Use `!loto mega millions` for Mega Millions. |
 | `!phone GB 020 7946 0958` | Look up offline numbering-plan data and reply by notice. |
 | `!phone live +1 202-555-0142` | Request NumLookup data in an enabled channel or by private message as the bot owner. |
+
+See [FluxWeather's guide](FluxWeather/) for weather command examples, dependencies, and provider configuration.
 
 ## Optional provider setup
 
@@ -133,4 +137,4 @@ When reporting a problem, include the plugin name, the command you tried, your P
 
 ## License
 
-[MIT](LICENSE). The license covers the plugin code. Data providers publish their own terms for their services and data.
+Most plugins use the [MIT license](LICENSE). FluxWeather retains the [upstream BSD 3-Clause license](FluxWeather/LICENSE). Data providers publish their own terms for their services and data.
