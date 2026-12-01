@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Sixteen independently installable plugins originally built for Flux, the SystemHalt IRC bot.
+Seventeen independently installable plugins originally built for Flux, the SystemHalt IRC bot.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Sixteen independently installable plugins originally built for Flux, the SystemH
 | [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
 | [Loto](Loto/) | `!loto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
 | [Markets](Markets/) | `!stock`, `!market`, `!markets`, `!futures` | Stock quotes, indexes, and U.S. equity index futures. |
+| [OilAndMiles](OilAndMiles/) | `!car` | Look up trouble codes, coolant, repair prices, coverage, owner complaints, and U.S. recalls. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
 | [Quake](Quake/) | `!quake` | Three most recent worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
 | [Tz](Tz/) | `!tz` | Look up a city's local time or convert between cities and IANA time zones. City lookups use Open-Meteo geocoding. |
@@ -46,6 +47,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Exchange
 !load Loto
 !load Markets
+!load OilAndMiles
 !load PhoneLookup
 !load Geomag
 !load Quake
@@ -90,6 +92,9 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!fx currencies` | List ECB currency codes. |
 | `!loto` | Show the latest published draw for both games. |
 | `!loto powerball` | Show the latest Powerball draw. Use `!loto mega millions` for Mega Millions. |
+| `!car code P0420` | Explain an OBD-II code and what the code alone can establish. |
+| `!car coolant 2017 Honda CR-V` | Look up the coolant specified in the owner’s manual. |
+| `!car recalls 2017 Honda CR-V` | List U.S. recall campaigns for the model year from NHTSA. |
 | `!phone GB 020 7946 0958` | Look up offline numbering-plan data and reply by notice. |
 | `!phone live +1 202-555-0142` | Request NumLookup data in an enabled channel or by private message as the bot owner. |
 
