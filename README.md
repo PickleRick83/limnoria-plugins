@@ -1,10 +1,16 @@
 # Limnoria Plugins
 
-Six independently installable plugins originally built for Flux, the SystemHalt IRC bot.
+Twelve independently installable plugins originally built for Flux, the SystemHalt IRC bot.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
+| [Cocktail](Cocktail/) | `!cocktail` | Find a recipe by name or get a random recipe from TheCocktailDB. |
+| [DomainWhois](DomainWhois/) | `!dwhois` | Look up public domain registration records using IANA's RDAP directory and registry services. |
+| [Evil](Evil/) | `!evil` | Post a random English roast from Evil Insult Generator, with built-in fallback lines. |
+| [Exchange](Exchange/) | `!fx` | Convert currencies using ECB reference rates and list supported currency codes. |
 | [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
+| [Loto](Loto/) | `!loto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
+| [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
 | [Quake](Quake/) | `!quake` | Three most recent worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
 | [Tz](Tz/) | `!tz` | Look up a city's local time or convert between cities and IANA time zones. City lookups use Open-Meteo geocoding. |
 | [UnitConvert](UnitConvert/) | `!convert` | Convert temperature, distance, weight, storage sizes, and transfer rates offline. |
@@ -15,7 +21,7 @@ Six independently installable plugins originally built for Flux, the SystemHalt 
 
 - A working [Limnoria bot](https://docs.limnoria.net/use/install.html) and a bot owner account.
 - Python 3.10 or newer, or the higher minimum required by your Limnoria version.
-- Internet access from the bot for live data lookups. UnitConvert runs offline. These plugins use public endpoints without API keys.
+- Outbound HTTPS for live data lookups. UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
 - Tz needs an IANA time-zone database. Install your OS's `tzdata` package or install the Python `tzdata` package in the same environment as Limnoria if your OS does not supply the database.
 
 ## Install
@@ -27,6 +33,12 @@ Each folder must remain directly inside a plugin directory. For example, Limnori
 Sign in as the bot owner and load the plugins you copied. These examples use `!` as the command prefix. Use the prefix configured on your bot.
 
 ```text
+!load Cocktail
+!load DomainWhois
+!load Evil
+!load Exchange
+!load Loto
+!load PhoneLookup
 !load Geomag
 !load Quake
 !load Tz
@@ -55,6 +67,52 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!volcano Mount Fuji` | Look up a volcano by name. A six-digit Smithsonian volcano number also works. |
 | `!whoalerts` | Show the three latest WHO bulletins. |
 | `!whoalerts 1` | Show the first bulletin and its direct link. Choose an item from 1 to 3. |
+| `!cocktail margarita` | Show a recipe or a list of matching names. |
+| `!cocktail random` | Show a random recipe. |
+| `!dwhois example.com` | Look up available public RDAP details. |
+| `!evil` | Post a random English roast. |
+| `!fx` | Show common rates for 1 USD. |
+| `!fx USD CAD` | Show the USD-to-CAD rate. |
+| `!fx 100 USD CAD` | Convert 100 USD to CAD. |
+| `!fx currencies` | List ECB currency codes. |
+| `!loto` | Show the latest published draw for both games. |
+| `!loto powerball` | Show the latest Powerball draw. Use `!loto mega millions` for Mega Millions. |
+| `!phone GB 020 7946 0958` | Look up offline numbering-plan data and reply by notice. |
+| `!phone live +1 202-555-0142` | Request NumLookup data in an enabled channel or by private message as the bot owner. |
+
+## Optional provider setup
+
+Run the configuration commands as the bot owner in a private message. Use absolute paths to key files that only the bot service account can read. Store one API key per file.
+
+### Cocktail
+
+The built-in TheCocktailDB key `1` is for development or educational use. For other deployments, follow [TheCocktailDB's API guidance](https://www.thecocktaildb.com/api.php) and configure your own key if needed.
+
+```text
+!config supybot.plugins.Cocktail.keyFile /path/to/cocktaildb.key
+```
+
+### PhoneLookup
+
+Install `phonenumbers` in the same Python environment as Limnoria before loading PhoneLookup. For a virtualenv, run `python -m pip install phonenumbers` with that environment active. For pipx, use `pipx inject limnoria phonenumbers`.
+
+Offline lookups need no key. They report numbering-plan information such as region, line type, and original carrier when available. Use an international dialing code or a two-letter region such as `GB` for local numbers outside the U.S.
+
+NumLookup accepts U.S. and international numbers. It is disabled for channel users by default. Configure a key and enable it per channel if desired. Bot owners can also use it in a private message.
+
+```text
+!config supybot.plugins.PhoneLookup.numLookupKeyFile /path/to/numlookup.key
+!config channel #example supybot.plugins.PhoneLookup.publicLive True
+```
+
+VeriRoute's U.S. current-carrier lookup is available to bot owners by private message. Configure a key to enable it.
+
+```text
+!config supybot.plugins.PhoneLookup.keyFile /path/to/veriroute.key
+/msg YourBot phone carrier +1 202-555-0142
+```
+
+Live modes send the requested number to the chosen provider. Results come back by IRC notice. Use private messages for sensitive lookups because a number typed into a channel is visible there.
 
 ## Troubleshooting
 
