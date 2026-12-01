@@ -1,14 +1,14 @@
 # URLGuard
 
-URLGuard automatically shows page titles for links posted in IRC channels. It can check the linked domain against Quad9’s threat-blocking resolver. The page title and the status tag are bold, and the tag is colored.
+URLGuard automatically shows page titles for links posted in IRC channels. It can check the linked domain against Quad9’s threat-blocking resolver. The page title and the status tag are bold, and the tag is colored. The `9` in `quad9` is red, and `check` is italic.
 
 | Tag | Color | Meaning |
 | --- | --- | --- |
-| `[Verified] Quad9 check` | Green | Quad9 returned a successful domain lookup without a block. |
-| `[Listed BAD] Quad9 check` | Red | Quad9 returned a block for the original domain or a redirect destination. |
-| `[Unavailable] Quad9 check` | Orange | A domain check could not be completed. |
+| `[Verified] quad9 check` | Green | Quad9 returned a successful domain lookup without a block. |
+| `[Listed BAD] quad9 check` | Red | Quad9 returned a block for the original domain or a redirect destination. |
+| `[Unavailable] quad9 check` | Orange | A domain check could not be completed. |
 
-A typical reply is `Example Domain | [Verified] Quad9 check`. Quad9 checks the hostname. The green tag indicates the outcome of that domain lookup. URLGuard still displays a title when it can retrieve one.
+A typical reply is `Example Domain | [Verified] quad9 check`. Quad9 checks the hostname. The green tag indicates the outcome of that domain lookup. URLGuard still displays a title when it can retrieve one.
 
 ## Install
 

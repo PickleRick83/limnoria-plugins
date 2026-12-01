@@ -817,7 +817,8 @@ class URLGuard(callbacks.Plugin):
         else:
             status, color = "[Verified]", "green"
 
-        suffix = " | " + ircutils.bold(ircutils.mircColor(status, color)) + " Quad9 check"
+        provider = "quad" + ircutils.mircColor("9", "red") + " " + ircutils.italic("check")
+        suffix = " | " + ircutils.bold(ircutils.mircColor(status, color)) + " " + provider
         detail = self._clean_text(title, preserve_formatting=False) or "No title available."
         play = ""
         if (title and self._is_youtube_url(url)
@@ -835,7 +836,7 @@ class URLGuard(callbacks.Plugin):
             extra = " | Expanded URL: " + self._clean_text(resolved_url, preserve_formatting=False)
             if len((reply + extra).encode("utf-8")) <= 340:
                 reply += extra
-        self._reply(irc, channel, reply)
+        irc.reply(reply, to=channel)
 
     def fetch_title(self, url, return_resolved_url=False, *, check_safety=None):
         url = self._normalise_url(url)
