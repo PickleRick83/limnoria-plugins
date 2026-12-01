@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Seventeen independently installable plugins for Limnoria IRC bots.
+Eighteen independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ Seventeen independently installable plugins for Limnoria IRC bots.
 | [Quake](Quake/) | `!quake` | Three most recent worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
 | [Tz](Tz/) | `!tz` | Look up a city's local time or convert between cities and IANA time zones. City lookups use Open-Meteo geocoding. |
 | [UnitConvert](UnitConvert/) | `!convert` | Convert temperature, distance, weight, storage sizes, and transfer rates offline. |
+| [URLGuard](URLGuard/) | Automatic link previews | Show page titles and optional Quad9 domain-check tags for links posted in IRC. |
 | [Volcano](Volcano/) | `!volcano` | Weekly global activity, continuing eruptions, and volcano lookups using Smithsonian and USGS data. |
 | [WhoAlerts](WhoAlerts/) | `!whoalerts` | The three latest WHO Disease Outbreak News bulletins, with an option to open a specific item. |
 
@@ -53,6 +54,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Quake
 !load Tz
 !load UnitConvert
+!load URLGuard
 !load Volcano
 !load WhoAlerts
 ```
@@ -149,4 +151,4 @@ When reporting a problem, include the plugin name, the command you tried, your P
 
 ## License
 
-Most plugins use the [MIT license](LICENSE). [BatchedRSS](BatchedRSS/LICENSE) and [FluxWeather](FluxWeather/LICENSE) retain their upstream BSD 3-Clause licenses. Data providers publish their own terms for their services and data.
+Most plugins use the [MIT license](LICENSE). [BatchedRSS](BatchedRSS/LICENSE) and [FluxWeather](FluxWeather/LICENSE) retain their upstream BSD 3-Clause licenses. [URLGuard](URLGuard/#attribution) includes upstream code by Barry Suridge redistributed with permission. Data providers publish their own terms for their services and data.
