@@ -1,6 +1,6 @@
 # URLGuard
 
-URLGuard automatically shows page titles for links posted in IRC channels. It can check the linked domain against Quad9’s threat-blocking resolver. The page title and the status tag are bold, and the tag is colored. The `9` in `quad9` is red, and `check` is italic.
+URLGuard automatically shows page titles for links posted in IRC channels. It can check the linked domain against Quad9’s threat-blocking resolver. The page title uses plain text. The full domain-check status is bold, and its bracketed tag is colored. The `9` in `quad9` is red, and `check` is italic.
 
 | Tag | Color | Meaning |
 | --- | --- | --- |

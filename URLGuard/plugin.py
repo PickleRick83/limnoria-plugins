@@ -818,7 +818,7 @@ class URLGuard(callbacks.Plugin):
             status, color = "[Verified]", "green"
 
         provider = "quad" + ircutils.mircColor("9", "red") + " " + ircutils.italic("check")
-        suffix = " | " + ircutils.bold(ircutils.mircColor(status, color)) + " " + provider
+        suffix = " | " + ircutils.bold(ircutils.mircColor(status, color) + " " + provider)
         detail = self._clean_text(title, preserve_formatting=False) or "No title available."
         play = ""
         if (title and self._is_youtube_url(url)
@@ -826,10 +826,10 @@ class URLGuard(callbacks.Plugin):
             play = YOUTUBE_PLAY_PREFIX
             detail = detail[2:]
 
-        budget = 340 - len((play + suffix).encode("utf-8")) - 2
+        budget = 340 - len((play + suffix).encode("utf-8"))
         if len(detail.encode("utf-8")) > budget:
             detail = detail.encode("utf-8")[:budget - 3].decode("utf-8", errors="ignore").rstrip() + "..."
-        reply = ircutils.bold(play + detail) + suffix
+        reply = play + detail + suffix
         if (status == "[Verified]" and resolved_url and resolved_url != url
                 and self._is_supported_shortener_url(url)
                 and self.registryValue("showExpandedShortUrl", channel, irc.network)):
