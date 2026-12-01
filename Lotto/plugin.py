@@ -58,7 +58,7 @@ def fetch_draw(game):
     dataset = GAMES[game][1]
     request = Request(
         f"https://data.ny.gov/resource/{dataset}.json?{QUERY}",
-        headers={"Accept": "application/json", "User-Agent": "SystemHalt-Flux-Loto/1.0"},
+        headers={"Accept": "application/json", "User-Agent": "SystemHalt-Flux-Lotto/1.0"},
     )
     with urlopen(request, timeout=6) as response:
         body = response.read(RESPONSE_LIMIT + 1)
@@ -70,7 +70,7 @@ def fetch_draw(game):
     return rows[0]
 
 
-class Loto(callbacks.Plugin):
+class Lotto(callbacks.Plugin):
     """Show the latest published Mega Millions and Powerball winning numbers."""
 
     threaded = True
@@ -95,7 +95,7 @@ class Loto(callbacks.Plugin):
     def _save_draw(self, game, row):
         path = self._cache_path(game)
         with tempfile.NamedTemporaryFile(
-            mode="w", encoding="utf-8", dir=path.parent, prefix=".loto-", delete=False,
+            mode="w", encoding="utf-8", dir=path.parent, prefix=".lotto-", delete=False,
         ) as handle:
             temporary = Path(handle.name)
             try:
@@ -130,7 +130,7 @@ class Loto(callbacks.Plugin):
             self._status[game] = (time.monotonic() + CACHE_SECONDS, False)
             return draw, False
 
-    def loto(self, irc, msg, args, selection):
+    def lotto(self, irc, msg, args, selection):
         """[mega millions|powerball]
 
         Shows the latest published draw from NY Open Data. With no game, shows both.
@@ -140,7 +140,7 @@ class Loto(callbacks.Plugin):
             game = "".join(selection.casefold().split()).replace("-", "")
             game = ALIASES.get(game, game)
             if game not in GAMES:
-                irc.error("Use !loto, !loto mega millions, or !loto powerball.")
+                irc.error("Use !lotto, !lotto mega millions, or !lotto powerball.")
                 return
             games = (game,)
         replies = []
@@ -159,7 +159,7 @@ class Loto(callbacks.Plugin):
             replies.append(f"{title} ({day}): {numbers} + {bonus_ball}{cached}")
         irc.replies(replies, joiner=" | ")
 
-    loto = wrap(loto, [optional("text")])
+    lotto = wrap(lotto, [optional("text")])
 
 
-Class = Loto
+Class = Lotto

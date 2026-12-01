@@ -12,7 +12,7 @@ Eighteen independently installable plugins for Limnoria IRC bots.
 | [Exchange](Exchange/) | `!fx` | Convert currencies using ECB reference rates and list supported currency codes. |
 | [FluxWeather](FluxWeather/) | `!w`, `!fc`, `!hfc`, `!aq`, `!sun`, `!alerts` | Weather, forecasts, air quality, daylight, and U.S. NOAA/NWS alerts. |
 | [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
-| [Loto](Loto/) | `!loto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
+| [Lotto](Lotto/) | `!lotto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
 | [Markets](Markets/) | `!stock`, `!market`, `!markets`, `!futures` | Stock quotes, indexes, and U.S. equity index futures. |
 | [OilAndMiles](OilAndMiles/) | `!car` | Look up trouble codes, coolant specs, prices for individual repair jobs, warranty programs, owner complaints, and U.S. recalls. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
@@ -46,7 +46,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Evil
 !load FluxWeather
 !load Exchange
-!load Loto
+!load Lotto
 !load Markets
 !load OilAndMiles
 !load PhoneLookup
@@ -92,8 +92,8 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!fx USD CAD` | Show the USD-to-CAD rate. |
 | `!fx 100 USD CAD` | Convert 100 USD to CAD. |
 | `!fx currencies` | List ECB currency codes. |
-| `!loto` | Show the latest published draw for both games. |
-| `!loto powerball` | Show the latest Powerball draw. Use `!loto mega millions` for Mega Millions. |
+| `!lotto` | Show the latest published draw for both games. |
+| `!lotto powerball` | Show the latest Powerball draw. Use `!lotto mega millions` for Mega Millions. |
 | `!car code P0420` | Explain an OBD-II code and what the code alone can establish. |
 | `!car coolant 2017 Honda CR-V` | Look up the coolant specified in the owner’s manual. |
 | `!car jobs` | List published repair jobs. Use `!car jobs brake` to filter the list. |
