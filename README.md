@@ -1,12 +1,17 @@
 # Limnoria Plugins
 
-Twelve independently installable plugins originally built for Flux, the SystemHalt IRC bot.
+Thirteen independently installable plugins originally built for Flux, the SystemHalt IRC bot.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
 | [Cocktail](Cocktail/) | `!cocktail` | Find a recipe by name or get a random recipe from TheCocktailDB. |
 | [DomainWhois](DomainWhois/) | `!dwhois` | Look up public domain registration records using IANA's RDAP directory and registry services. |
-| [Evil](Evil/) | `!evil` | Post a random English roast from Evil Insult Generator, with built-in fallback lines. |
+| [Econ](Econ/) | `!econ` | Look up the latest or historical U.S. GDP, inflation, and jobs figures from FRED. |
+| [Evil](Evil/) | `!econ` | Show the latest real GDP, CPI, unemployment, and payroll figures. |
+| `!econ gdp 2024-Q2` | Show real GDP and annualized quarterly growth for the specified quarter. |
+| `!econ inflation 2024-06` | Show CPI and its year-over-year change for the specified month. |
+| `!econ jobs 2024-06` | Show unemployment, nonfarm payrolls, and the monthly payroll change where available. |
+| `!evil` | Post a random English roast from Evil Insult Generator, with built-in fallback lines. |
 | [Exchange](Exchange/) | `!fx` | Convert currencies using ECB reference rates and list supported currency codes. |
 | [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
 | [Loto](Loto/) | `!loto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
@@ -35,6 +40,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 ```text
 !load Cocktail
 !load DomainWhois
+!load Econ
 !load Evil
 !load Exchange
 !load Loto
@@ -83,6 +89,8 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 ## Optional provider setup
 
 Run the configuration commands as the bot owner in a private message. Use absolute paths to key files that only the bot service account can read. Store one API key per file.
+
+Econ uses the public FRED CSV feed and needs no API key. It saves the last successful download in Limnoria’s data directory for use when the feed is temporarily unavailable.
 
 ### Cocktail
 
