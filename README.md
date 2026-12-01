@@ -7,11 +7,7 @@ Fifteen independently installable plugins originally built for Flux, the SystemH
 | [Cocktail](Cocktail/) | `!cocktail` | Find a recipe by name or get a random recipe from TheCocktailDB. |
 | [DomainWhois](DomainWhois/) | `!dwhois` | Look up public domain registration records using IANA's RDAP directory and registry services. |
 | [Econ](Econ/) | `!econ` | Look up the latest or historical U.S. GDP, inflation, and jobs figures from FRED. |
-| [Evil](Evil/) | `!econ` | Show the latest real GDP, CPI, unemployment, and payroll figures. |
-| `!econ gdp 2024-Q2` | Show real GDP and annualized quarterly growth for the specified quarter. |
-| `!econ inflation 2024-06` | Show CPI and its year-over-year change for the specified month. |
-| `!econ jobs 2024-06` | Show unemployment, nonfarm payrolls, and the monthly payroll change where available. |
-| `!evil` | Post a random English roast from Evil Insult Generator, with built-in fallback lines. |
+| [Evil](Evil/) | `!evil` | Post a random English roast from Evil Insult Generator, with built-in fallback lines. |
 | [Exchange](Exchange/) | `!fx` | Convert currencies using ECB reference rates and list supported currency codes. |
 | [FluxWeather](FluxWeather/) | `!w`, `!fc`, `!hfc`, `!aq`, `!sun`, `!alerts` | Weather, forecasts, air quality, daylight, and U.S. NOAA/NWS alerts. |
 | [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
@@ -80,6 +76,10 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!cocktail margarita` | Show a recipe or a list of matching names. |
 | `!cocktail random` | Show a random recipe. |
 | `!dwhois example.com` | Look up available public RDAP details. |
+| `!econ` | Show the latest real GDP, CPI, unemployment, and payroll figures. |
+| `!econ gdp 2024-Q2` | Show real GDP and annualized quarterly growth for the specified quarter. |
+| `!econ inflation 2024-06` | Show CPI and its year-over-year change for the specified month. |
+| `!econ jobs 2024-06` | Show unemployment, nonfarm payrolls, and the monthly payroll change where available. |
 | `!evil` | Post a random English roast. |
 | `!fx` | Show common rates for 1 USD. |
 | `!fx USD CAD` | Show the USD-to-CAD rate. |
