@@ -1,9 +1,10 @@
 # Limnoria Plugins
 
-Eighteen independently installable plugins for Limnoria IRC bots.
+Nineteen independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
+| [APIStatus](APIStatus/) | `!apistatus` | Check public API status and latency with APIzone and browse 50 featured services. |
 | [BatchedRSS](BatchedRSS/) | `!batchedrss` | Fetch RSS and Atom feeds and announce headlines in paced batches on configured IRC networks. |
 | [Cocktail](Cocktail/) | `!cocktail` | Find a recipe by name or get a random recipe from TheCocktailDB. |
 | [DomainWhois](DomainWhois/) | `!dwhois` | Look up public domain registration records using IANA's RDAP directory and registry services. |
@@ -39,6 +40,7 @@ Each folder must remain directly inside a plugin directory. For example, Limnori
 Sign in as the bot owner and load the plugins you copied. These examples use `!` as the command prefix. Use the prefix configured on your bot.
 
 ```text
+!load APIStatus
 !load BatchedRSS
 !load Cocktail
 !load DomainWhois
@@ -63,6 +65,8 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 
 | Command | Result |
 | --- | --- |
+| `!apistatus github` | Check GitHub’s API status and response time. |
+| `!apistatus list` | Browse 50 featured services. Use `!more` for page two. |
 | `!batchedrss health` | Show feed health. See the [BatchedRSS guide](BatchedRSS/) for setup and subscription commands. |
 | `!geomag` | Latest readings from the three observatories. |
 | `!quake` | Latest qualifying USGS earthquakes. |
