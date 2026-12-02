@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Nineteen independently installable plugins for Limnoria IRC bots.
+Twenty independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ Nineteen independently installable plugins for Limnoria IRC bots.
 | [Cocktail](Cocktail/) | `!cocktail` | Find a recipe by name or get a random recipe from TheCocktailDB. |
 | [DomainWhois](DomainWhois/) | `!dwhois` | Look up public domain registration records using IANA's RDAP directory and registry services. |
 | [Econ](Econ/) | `!econ` | Look up the latest or historical U.S. GDP, inflation, and jobs figures from FRED. |
+| [EIA](EIA/) | `!eia`, `!petro`, `!electric`, `!grid` | U.S. petroleum and electricity statistics, weekly crude data, international JODI oil statistics, and optional live grid operator data. |
 | [Evil](Evil/) | `!evil` | Post a random English roast from Evil Insult Generator, with built-in fallback lines. |
 | [Exchange](Exchange/) | `!fx` | Convert currencies using ECB reference rates and list supported currency codes. |
 | [FluxWeather](FluxWeather/) | `!w`, `!fc`, `!hfc`, `!aq`, `!sun`, `!alerts` | Weather, forecasts, air quality, daylight, and U.S. NOAA/NWS alerts. |
@@ -45,6 +46,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Cocktail
 !load DomainWhois
 !load Econ
+!load EIA
 !load Evil
 !load FluxWeather
 !load Exchange
@@ -91,6 +93,10 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!econ gdp 2024-Q2` | Show real GDP and annualized quarterly growth for the specified quarter. |
 | `!econ inflation 2024-06` | Show CPI and its year-over-year change for the specified month. |
 | `!econ jobs 2024-06` | Show unemployment, nonfarm payrolls, and the monthly payroll change where available. |
+| `!petro weekly` | Latest available weekly U.S. crude production, trade and inventories. |
+| `!petro world Canada` | Monthly crude oil statistics from JODI. |
+| `!electric price TX residential` | Latest available residential retail electricity price in Texas. |
+| `!grid ercot` | Live regional grid demand and fuel mix (optional dependency). |
 | `!evil` | Post a random English roast. |
 | `!fx` | Show common rates for 1 USD. |
 | `!fx USD CAD` | Show the USD-to-CAD rate. |
@@ -122,6 +128,10 @@ The built-in TheCocktailDB key `1` is for development or educational use. For ot
 !config supybot.plugins.Cocktail.keyFile /path/to/cocktaildb.key
 ```
 
+### EIA
+
+Register for an [EIA Open Data API key](https://www.eia.gov/opendata/). Store it in the bot's configured data directory as `eia-api.key`, readable only by the bot service account, or supply `EIA_API_KEY` in the service environment. JODI's public CSV data does not require a key. Optional grid commands use `gridstatus`; see the [EIA guide](EIA/) for installation in an isolated environment, command syntax, and provider limitations, including PJM redistribution restrictions.
+
 ### PhoneLookup
 
 Install `phonenumbers` in the same Python environment as Limnoria before loading PhoneLookup. For a virtualenv, run `python -m pip install phonenumbers` with that environment active. For pipx, use `pipx inject limnoria phonenumbers`.
@@ -149,7 +159,7 @@ Live modes send the requested number to the chosen provider. Results come back b
 - **Plugin not found** — Check the configured directory, the folder name's capitalization, and whether the plugin files are one level below that directory.
 - **Command is ambiguous** — Qualify it with the plugin name, for example `!unitconvert convert 72 F to C`.
 - **Live data unavailable** — Check the bot log and outbound HTTPS access. External providers can also be temporarily unavailable.
-- **Upgrading** — Replace the old plugin folder with the updated copy, then use `!reload <PluginName>` as the bot owner.
+- **Upgrading** — Replace the old plugin folder with the updated copy, then use `!reload <PluginName>` as the bot owner. For plugins with imported helper modules such as EIA, a full bot restart may be needed.
 
 When reporting a problem, include the plugin name, the command you tried, your Python and Limnoria versions, and any relevant log lines with private data removed.
 
