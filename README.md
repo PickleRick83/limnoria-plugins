@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Twenty-one independently installable plugins for Limnoria IRC bots.
+Twenty-two independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ Twenty-one independently installable plugins for Limnoria IRC bots.
 | [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
 | [Lotto](Lotto/) | `!lotto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
 | [Markets](Markets/) | `!stock`, `!market`, `!markets`, `!futures` | Stock quotes, indexes, and U.S. equity index futures. |
+| [NetPrivacy](NetPrivacy/) | `!netpriv` | Public IP network metadata, optional private NOTICE delivery and a private email self-check link. |
 | [OilAndMiles](OilAndMiles/) | `!car` | Look up trouble codes, coolant specs, prices for individual repair jobs, warranty programs, owner complaints, and U.S. recalls. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
 | [Quake](Quake/) | `!quake` | Three most recent worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
@@ -54,6 +55,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Exchange
 !load Lotto
 !load Markets
+!load NetPrivacy
 !load OilAndMiles
 !load PhoneLookup
 !load Geomag
@@ -111,6 +113,10 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!fx currencies` | List ECB currency codes. |
 | `!lotto` | Show the latest published draw for both games. |
 | `!lotto powerball` | Show the latest Powerball draw. Use `!lotto mega millions` for Mega Millions. |
+| `!netpriv status` | Check availability of the HackMyIP API. |
+| `!netpriv ip 8.8.8.8` | Public DNS resolver metadata and approximate location. |
+| `!netpriv ip 8.8.8.8 --notice` | Deliver IP results by private IRC NOTICE. |
+| `!netpriv email` | Receive the private email self-check link by NOTICE. |
 | `!car code P0420` | Explain an OBD-II code and what the code alone can establish. |
 | `!car coolant 2017 Honda CR-V` | Look up the coolant specified in the owner’s manual. |
 | `!car jobs` | List published repair jobs. Use `!car jobs brake` to filter the list. |
@@ -140,6 +146,10 @@ The built-in TheCocktailDB key `1` is for development or educational use. For ot
 ### EIA
 
 Register for an [EIA Open Data API key](https://www.eia.gov/opendata/). Store it in the bot's configured data directory as `eia-api.key`, readable only by the bot service account, or supply `EIA_API_KEY` in the service environment. JODI's public CSV data does not require a key. Optional grid commands use `gridstatus`; see the [EIA guide](EIA/) for installation in an isolated environment, command syntax, and provider limitations, including PJM redistribution restrictions.
+
+### NetPrivacy
+
+NetPrivacy uses the keyless HackMyIP API for noncommercial IP metadata. Before loading, configure `netprivacy-protected.txt` in the bot's data directory with all public server addresses, one per line. See the [NetPrivacy guide](NetPrivacy/) for the setup, approximate geolocation limits, relay settings and private email self-check command.
 
 ### PhoneLookup
 
