@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Twenty independently installable plugins for Limnoria IRC bots.
+Twenty-one independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ Twenty independently installable plugins for Limnoria IRC bots.
 | [EIA](EIA/) | `!eia`, `!petro`, `!electric`, `!grid` | U.S. petroleum and electricity statistics, weekly crude data, international JODI oil statistics, and optional live grid operator data. |
 | [Evil](Evil/) | `!evil` | Post a random English roast from Evil Insult Generator, with built-in fallback lines. |
 | [Exchange](Exchange/) | `!fx` | Convert currencies using ECB reference rates and list supported currency codes. |
+| [FED](FED/) | `!fed` | U.S. Treasury fiscal data: national debt, federal budget, daily cash operations, interest expense, securities and auctions. |
 | [FluxWeather](FluxWeather/) | `!w`, `!fc`, `!hfc`, `!aq`, `!sun`, `!alerts` | Weather, forecasts, air quality, daylight, and U.S. NOAA/NWS alerts. |
 | [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
 | [Lotto](Lotto/) | `!lotto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
@@ -47,6 +48,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load DomainWhois
 !load Econ
 !load EIA
+!load FED
 !load Evil
 !load FluxWeather
 !load Exchange
@@ -97,6 +99,11 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!petro world Canada` | Monthly crude oil statistics from JODI. |
 | `!electric price TX residential` | Latest available residential retail electricity price in Texas. |
 | `!grid ercot` | Live regional grid demand and fuel mix (optional dependency). |
+| `!fed debt exact` | Latest national debt to the penny. |
+| `!fed budget` | Monthly federal receipts, outlays and deficit or surplus. |
+| `!fed cash` | Latest Treasury General Account closing balance. |
+| `!fed auctions` | Latest available completed Treasury securities auctions. |
+| `!fed debt 2024-12-31` | Exact historical reporting-date lookup. |
 | `!evil` | Post a random English roast. |
 | `!fx` | Show common rates for 1 USD. |
 | `!fx USD CAD` | Show the USD-to-CAD rate. |
@@ -117,6 +124,8 @@ See the [FluxWeather guide](FluxWeather/) for weather setup and the [Markets gui
 ## Optional provider setup
 
 Run the configuration commands as the bot owner in a private message. Use absolute paths to key files that only the bot service account can read. Store one API key per file.
+
+FED uses the public U.S. Treasury Fiscal Data API and needs no key or additional Python dependencies. See the [FED guide](FED/) for supported commands, reporting periods and units.
 
 Econ uses the public FRED CSV feed and needs no API key. It saves the last successful download in Limnoria’s data directory for use when the feed is temporarily unavailable.
 
