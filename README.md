@@ -1,12 +1,13 @@
 # Limnoria Plugins
 
-Twenty-five independently installable plugins for Limnoria IRC bots.
+Twenty-six independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
 | [APIStatus](APIStatus/) | `!apistatus` | Check public API status and latency with APIzone and browse 50 featured services. |
 | [BatchedRSS](BatchedRSS/) | `!batchedrss` | Fetch RSS and Atom feeds and announce headlines in paced batches on configured IRC networks. |
 | [Cocktail](Cocktail/) | `!cocktail` | Find a recipe by name or get a random recipe from TheCocktailDB. |
+| [CyberWatch](CyberWatch/) | `!cyber` | Defensive vulnerability intelligence: CVE severity, CISA KEV, FIRST EPSS, Debian security and opt-in single-origin advisory alerts. |
 | [DomainWhois](DomainWhois/) | `!dwhois` | Look up public domain registration records using IANA's RDAP directory and registry services. |
 | [Econ](Econ/) | `!econ` | Look up the latest or historical U.S. GDP, inflation, and jobs figures from FRED. |
 | [EIA](EIA/) | `!eia`, `!petro`, `!electric`, `!grid` | U.S. petroleum and electricity statistics, weekly crude data, international JODI oil statistics, and optional live grid operator data. |
@@ -49,6 +50,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load APIStatus
 !load BatchedRSS
 !load Cocktail
+!load CyberWatch
 !load DomainWhois
 !load Econ
 !load EIA
@@ -104,6 +106,10 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!whoalerts 1` | Show the first bulletin and its direct link. Choose an item from 1 to 3. |
 | `!cocktail margarita` | Show a recipe or a list of matching names. |
 | `!cocktail random` | Show a random recipe. |
+| `!cyber cve CVE-2021-44228` | View CVE details, severity, KEV and EPSS information. |
+| `!cyber kev` | Browse recent known exploited vulnerabilities. |
+| `!cyber debian trixie openssl` | Review Debian package security status. |
+| `!cyber alerts status` | Privately check opt-in alert settings (owner only). |
 | `!dwhois example.com` | Look up available public RDAP details. |
 | `!econ` | Show the latest real GDP, CPI, unemployment, and payroll figures. |
 | `!econ gdp 2024-Q2` | Show real GDP and annualized quarterly growth for the specified quarter. |
@@ -161,6 +167,10 @@ The built-in TheCocktailDB key `1` is for development or educational use. For ot
 ```text
 !config supybot.plugins.Cocktail.keyFile /path/to/cocktaildb.key
 ```
+
+### CyberWatch
+
+No API key is required for basic lookups. An optional NVD key can be saved in a mode-600 file in the bot data directory and configured via `supybot.plugins.CyberWatch.nvdKeyFile`. Scheduled security announcements are disabled by default; enable them on one origin network per linked channel. See the [CyberWatch guide](CyberWatch/) for commands, rate limits and persistent alert settings.
 
 ### EIA
 
