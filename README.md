@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Twenty-three independently installable plugins for Limnoria IRC bots.
+Twenty-four independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ Twenty-three independently installable plugins for Limnoria IRC bots.
 | [FED](FED/) | `!fed` | U.S. Treasury fiscal data: national debt, federal budget, daily cash operations, interest expense, securities and auctions. |
 | [FluxWeather](FluxWeather/) | `!w`, `!fc`, `!hfc`, `!aq`, `!sun`, `!alerts` | Weather, forecasts, air quality, daylight, and U.S. NOAA/NWS alerts. |
 | [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
+| [HamRadio](HamRadio/) | `!ham` | Amateur radio tools: solar and HF conditions, DX/POTA/SOTA spots, digital reception reports, satellite orbits and optional pass predictions, callsigns, and antenna/grid calculators. |
 | [Lotto](Lotto/) | `!lotto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
 | [Markets](Markets/) | `!stock`, `!market`, `!markets`, `!futures` | Stock quotes, indexes, and U.S. equity index futures. |
 | [NetPrivacy](NetPrivacy/) | `!netpriv` | Public IPv4/IPv6 metadata, domain resolution and DNS records, optional private NOTICE delivery and a private email self-check link. |
@@ -61,6 +62,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load OpenRouterAI
 !load PhoneLookup
 !load Geomag
+!load HamRadio
 !load Quake
 !load Tz
 !load UnitConvert
@@ -77,6 +79,11 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!apistatus list` | Browse 50 featured services. Use `!more` for page two. |
 | `!batchedrss health` | Show feed health. See the [BatchedRSS guide](BatchedRSS/) for setup and subscription commands. |
 | `!geomag` | Latest readings from the three observatories. |
+| `!ham` | Solar flux, Kp and current space-weather scales. |
+| `!ham dx 20m CW` | Browse recent DX spots filtered by band and mode. |
+| `!ham pota` | Browse recent park activations. |
+| `!ham antenna 14.2` | Estimate half-wave dipole and quarter-wave element lengths. |
+| `!ham passes FN31 ISS` | Predict satellite passes (optional Skyfield dependency). |
 | `!quake` | Latest qualifying USGS earthquakes. |
 | `!tz Knoxville, US` | Current local time in Knoxville. Add a region or country for ambiguous city names. |
 | `!tz Ballarat -> Knoxville` | Current local time in both cities. |
@@ -155,6 +162,10 @@ The built-in TheCocktailDB key `1` is for development or educational use. For ot
 ### EIA
 
 Register for an [EIA Open Data API key](https://www.eia.gov/opendata/). Store it in the bot's configured data directory as `eia-api.key`, readable only by the bot service account, or supply `EIA_API_KEY` in the service environment. JODI's public CSV data does not require a key. Optional grid commands use `gridstatus`; see the [EIA guide](EIA/) for installation in an isolated environment, command syntax, and provider limitations, including PJM redistribution restrictions.
+
+### HamRadio
+
+No API key required. For optional ISS position and satellite pass predictions, install `skyfield` in the same Python environment as Limnoria (`python -m pip install skyfield`, or `pipx inject limnoria skyfield` for a pipx installation). Other commands need only the standard library. See the [HamRadio guide](HamRadio/) for command syntax, provider limits and relay configuration.
 
 ### NetPrivacy
 
