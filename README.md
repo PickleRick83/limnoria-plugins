@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Twenty-two independently installable plugins for Limnoria IRC bots.
+Twenty-three independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ Twenty-two independently installable plugins for Limnoria IRC bots.
 | [Markets](Markets/) | `!stock`, `!market`, `!markets`, `!futures` | Stock quotes, indexes, and U.S. equity index futures. |
 | [NetPrivacy](NetPrivacy/) | `!netpriv` | Public IPv4/IPv6 metadata, domain resolution and DNS records, optional private NOTICE delivery and a private email self-check link. |
 | [OilAndMiles](OilAndMiles/) | `!car` | Look up trouble codes, coolant specs, prices for individual repair jobs, warranty programs, owner complaints, and U.S. recalls. |
+| [OpenRouterAI](OpenRouterAI/) | `!ai` | Conversational AI via OpenRouter with free-model selection, conversation memory, configurable reply length and optional nickname-addressed chat. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
 | [Quake](Quake/) | `!quake` | Three most recent worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
 | [Tz](Tz/) | `!tz` | Look up a city's local time or convert between cities and IANA time zones. City lookups use Open-Meteo geocoding. |
@@ -57,6 +58,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Markets
 !load NetPrivacy
 !load OilAndMiles
+!load OpenRouterAI
 !load PhoneLookup
 !load Geomag
 !load Quake
@@ -125,6 +127,10 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!car jobs` | List published repair jobs. Use `!car jobs brake` to filter the list. |
 | `!car cost timing-belt 2019 Acura TLX` | Estimate one job for a listed vehicle. This example returns independent shop and dealer ranges for timing belt replacement, including parts and labor. |
 | `!car recalls 2017 Honda CR-V` | List U.S. recall campaigns for the model year from NHTSA. |
+| `!ai Explain BGP` | Ask a question with conversation memory. |
+| `!ai models` | Browse free text models. |
+| `!ai length detailed` | Set detailed responses for the current conversation. |
+| `!ai reset` | Clear the current conversation. |
 | `!phone GB 020 7946 0958` | Look up offline numbering-plan data and reply by notice. |
 | `!phone live +1 202-555-0142` | Request NumLookup data in an enabled channel or by private message as the bot owner. |
 
@@ -153,6 +159,10 @@ Register for an [EIA Open Data API key](https://www.eia.gov/opendata/). Store it
 ### NetPrivacy
 
 NetPrivacy uses the keyless HackMyIP API for noncommercial IP metadata and public DNS records. Before loading, configure `netprivacy-protected.txt` in the bot's data directory with all public server addresses, one per line. See the [NetPrivacy guide](NetPrivacy/) for the setup, approximate geolocation limits, relay settings and private email self-check command.
+
+### OpenRouterAI
+
+Create an [OpenRouter API key](https://openrouter.ai/settings/keys) and save it as `openrouter-api.key` in the bot's configured data directory with permissions `600`. No API keys are included. The default model is `openrouter/free`; free-model usage is subject to provider availability and limits. Nickname-addressed chat and relay filtering are optional and disabled by default. See the [OpenRouterAI guide](OpenRouterAI/) for configuration and the complete command list.
 
 ### PhoneLookup
 
