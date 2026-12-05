@@ -133,7 +133,7 @@ class AdapterTests(unittest.TestCase):
         self.bot.registryValue=lambda *a:True
         self.bot.log=types.SimpleNamespace(warning=lambda *a:None)
         self.lines=[];self.notices=[]
-        self.irc=types.SimpleNamespace(network="network-a",reply=lambda s,**kw:self.lines.append(s),queueMsg=lambda s:self.notices.append(s))
+        self.irc=types.SimpleNamespace(network="network-a",isChannel=lambda s:s.startswith("#"),reply=lambda s,**kw:self.lines.append(s),queueMsg=lambda s:self.notices.append(s))
         self.msg=types.SimpleNamespace(channel="#chat",nick="owner",prefix="owner!x@y")
     def tearDown(self):self.tmp.cleanup()
     def test_commands(self):
@@ -154,5 +154,41 @@ class AdapterTests(unittest.TestCase):
             self.bot.cyber(self.irc,self.msg,[],q)
         self.assertFalse(self.bot._store.targets());self.assertFalse(self.lines)
         self.assertIn("ENABLED",str(self.notices))
+
+    def test_private_alerts(self):
+        self.msg.channel=None;self.bot._joined=lambda target:self.irc
+        for channel in ("#alerts","#ops"):
+            self.bot.cyber(self.irc,self.msg,[],"alerts on "+channel)
+            self.bot.cyber(self.irc,self.msg,[],"alerts status "+channel)
+        self.assertEqual({v["channel"] for v in self.bot._store.targets()},{"#alerts","#ops"})
+        self.assertFalse(self.lines);self.assertIn("ENABLED",str(self.notices))
+        self.bot.cyber(self.irc,self.msg,[],"alerts off #alerts")
+        self.assertEqual([v["channel"] for v in self.bot._store.targets()],["#ops"])
+
+    def test_private_watch_interval(self):
+        self.msg.channel=None
+        for q in ("watch add linux kernel #chat","interval 45 #chat","watch list #chat"):
+            self.bot.cyber(self.irc,self.msg,[],q)
+        v=self.bot._store.status("#chat")
+        self.assertEqual(v["watch"],["linux kernel"]);self.assertEqual(v["interval"],45)
+        self.assertIn("linux kernel",str(self.notices))
+
+    def test_private_requires_channel(self):
+        self.msg.channel=None
+        self.bot.cyber(self.irc,self.msg,[],"alerts on")
+        self.assertIn("append #channel",str(self.notices))
+        self.assertFalse(self.bot._store.targets())
+
+    def test_private_requires_owner(self):
+        self.msg.channel=None;self.msg.prefix="stranger!x@y"
+        self.bot.cyber(self.irc,self.msg,[],"alerts on #chat")
+        self.assertFalse(self.bot._store.targets())
+        self.assertIn("owner permission",str(self.lines))
+
+    def test_private_requires_joined(self):
+        self.msg.channel=None;self.bot._joined=lambda target:None
+        self.bot.cyber(self.irc,self.msg,[],"alerts on #chat")
+        self.assertFalse(self.bot._store.targets())
+        self.assertIn("not connected and joined",str(self.notices))
 
 if __name__=="__main__":unittest.main()

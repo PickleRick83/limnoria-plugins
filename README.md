@@ -110,6 +110,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!cyber kev` | Browse recent known exploited vulnerabilities. |
 | `!cyber debian trixie openssl` | Review Debian package security status. |
 | `!cyber alerts status` | Privately check opt-in alert settings (owner only). |
+| `/msg YourBot cyber alerts on #example` | Enable alerts via an owner-only private message on the destination network. |
 | `!dwhois example.com` | Look up available public RDAP details. |
 | `!econ` | Show the latest real GDP, CPI, unemployment, and payroll figures. |
 | `!econ gdp 2024-Q2` | Show real GDP and annualized quarterly growth for the specified quarter. |
@@ -170,7 +171,7 @@ The built-in TheCocktailDB key `1` is for development or educational use. For ot
 
 ### CyberWatch
 
-No API key is required for basic lookups. An optional NVD key can be saved in a mode-600 file in the bot data directory and configured via `supybot.plugins.CyberWatch.nvdKeyFile`. Scheduled security announcements are disabled by default; enable them on one origin network per linked channel. See the [CyberWatch guide](CyberWatch/) for commands, rate limits and persistent alert settings.
+No API key is required for basic lookups. An optional NVD key can be saved in a mode-600 file in the bot data directory and configured via `supybot.plugins.CyberWatch.nvdKeyFile`. Scheduled security announcements are disabled by default; enable them on one origin network per linked channel. Owners can administer a specified channel via private messages starting with v1.0.1. See the [CyberWatch guide](CyberWatch/) for commands, rate limits and persistent alert settings.
 
 ### EIA
 

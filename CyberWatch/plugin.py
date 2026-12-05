@@ -148,32 +148,41 @@ class CyberWatch(callbacks.Plugin):
                 require(0,"help")
                 out("Help","cve <ID> | search <keyword> [page] | latest [page] | critical [page] | references <ID> | status")
                 out("Help","kev [vendor/product/ID] [page] | epss <ID> | history <ID> [page] | debian [release] [package/ID] [page]")
-                out("Help","alerts on/off/status | watch add/remove/list | interval <minutes> (owner) | Optional --notice")
+                out("Help","alerts on/off/status | watch add/remove/list | interval <minutes> (owner) | PM: append #channel | Optional --notice")
                 return
             if cmd in ("alerts","watch","interval"):
-                if not msg.channel:raise CyberError("Use alert settings in the destination channel")
                 if not ircdb.checkCapability(msg.prefix,"owner"):raise CyberError("Bot owner permission required for alert settings")
                 # Management results are always private notices.
                 notice=True
                 channel=msg.channel;network=irc.network
+                if not channel:
+                    # A private owner command must name a channel on the
+                    # current network, as its final argument.
+                    if not words or not irc.isChannel(words[-1]):
+                        raise CyberError("In private, append #channel, e.g. cyber alerts on #channel")
+                    channel=words.pop()
+                    if not channel.startswith(("#","&","+","!")) or len(channel)>200 or any(ord(c)<33 for c in channel):
+                        raise CyberError("Invalid destination channel")
+                    if cmd=="alerts" and len(words)==1 and words[0].lower()=="on" and self._joined({"network":network,"channel":channel}) is None:
+                        raise CyberError("Bot is not connected and joined to that destination channel")
                 if cmd=="alerts":
                     require(1,"alerts on|off|status")
                     action=words[0].lower()
                     if action not in ("on","off","status"):raise CyberError("Usage: !cyber alerts on|off|status")
                     v=self._store.status(channel) if action=="status" else self._store.change(channel,network,action)
-                    if not v:out("Alerts","Disabled | no configured destination | Poll interval: 30 min");return
+                    if not v:out("Alerts",f"{channel} | Disabled | no configured destination | Poll interval: 30 min");return
                     out("Alerts",f'{"ENABLED" if v["enabled"] else "DISABLED"} | Origin: {v["network"]} {v["channel"]} | Interval: {v["interval"]} min | Watch terms: {len(v["watch"])} | Baselines: {", ".join(sorted(v["seen"])) or "pending"}')
                 elif cmd=="interval":
                     require(1,"interval <15–1440>")
                     if not re.fullmatch(r"\d{1,4}",words[0]):raise CyberError("Interval must be 15–1440 minutes")
-                    v=self._store.change(channel,network,"interval",int(words[0]));out("Alerts",f'Polling interval: {v["interval"]} min')
+                    v=self._store.change(channel,network,"interval",int(words[0]));out("Alerts",f'{channel} | Polling interval: {v["interval"]} min')
                 else:
                     if not words:raise CyberError("Usage: !cyber watch add|remove|list")
                     action=words.pop(0).lower()
                     if action=="list" and not words:
-                        v=self._store.status(channel);out("Watch",", ".join(v["watch"]) if v and v["watch"] else "No watched products")
+                        v=self._store.status(channel);out("Watch",channel+" | "+(", ".join(v["watch"]) if v and v["watch"] else "No watched products"))
                     elif action in ("add","remove") and words:
-                        v=self._store.change(channel,network,action," ".join(words));out("Watch",f'{len(v["watch"])} watched products | critical alert baseline reset')
+                        v=self._store.change(channel,network,action," ".join(words));out("Watch",f'{channel} | {len(v["watch"])} watched products | critical alert baseline reset')
                     else:raise CyberError("Usage: !cyber watch add|remove <product>, or watch list")
                 return
             if not self.registryValue("enabled",msg.channel,irc.network):raise CyberError("CyberWatch is disabled in this channel")

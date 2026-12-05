@@ -1,4 +1,4 @@
-# CyberWatch 1.0.0
+# CyberWatch 1.0.1
 
 Live defensive vulnerability intelligence for Limnoria. One trigger: `!cyber`.
 Python 3.10+; standard library only; no AI or OSV calls. Automatic
@@ -51,8 +51,11 @@ snapshots refresh.
 
 ## Opt-in scheduled alerts
 
-The following commands must be sent by a recognized bot owner in the
-destination channel. Management responses always go privately by NOTICE.
+The following commands can be sent by a recognized bot owner in the
+destination channel or privately to the bot with the destination channel
+appended as the final argument. Private commands target the current IRC
+network; the bot must be connected and joined to enable alerts. Management
+responses always go privately by NOTICE.
 
 ```irc
 !cyber watch add nginx
@@ -63,6 +66,17 @@ destination channel. Management responses always go privately by NOTICE.
 !cyber interval 30
 !cyber alerts status
 !cyber alerts on
+```
+
+For example, to manage alerts privately, use:
+
+```irc
+/msg YourBot cyber alerts on #example
+/msg YourBot cyber alerts status #example
+/msg YourBot cyber watch add nginx #example
+/msg YourBot cyber watch list #example
+/msg YourBot cyber interval 30 #example
+/msg YourBot cyber alerts off #example
 ```
 
 - `!cyber alerts off` disables the channel's announcements.
@@ -133,7 +147,7 @@ destination channel. Management responses always go privately by NOTICE.
 ## Tests
 
 `python3 -m unittest test_cyberwatch -v` in the plugin directory.
-27 automated offline tests cover provider formats, fallback, pagination, cache,
+32 automated offline tests cover provider formats, fallback, pagination, cache,
 CVE validation, package status, permission gating, NOTICE and persistent
 alert rules. Also checked actual Limnoria plugin registration, colors, and
 single-origin scheduled message creation using sample data.

@@ -115,7 +115,7 @@ class Client:
         self.tracker_cache=None
 
     def _fetch(self,url,source,limit):
-        headers={"User-Agent":"CyberWatch-Limnoria/1.0 (defensive security advisory lookup)","Accept":"application/json, text/plain","Accept-Encoding":"gzip"}
+        headers={"User-Agent":"CyberWatch-Limnoria/1.0.1 (defensive security advisory lookup)","Accept":"application/json, text/plain","Accept-Encoding":"gzip"}
         if source=="NVD" and self.keyfile:
             try:
                 with open(self.keyfile,"r",encoding="utf-8") as f:key=f.read(512).strip()
