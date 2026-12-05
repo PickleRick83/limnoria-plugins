@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Twenty-four independently installable plugins for Limnoria IRC bots.
+Twenty-five independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ Twenty-four independently installable plugins for Limnoria IRC bots.
 | [OpenRouterAI](OpenRouterAI/) | `!ai` | Conversational AI via OpenRouter with free-model selection, conversation memory, configurable reply length and optional nickname-addressed chat. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
 | [Quake](Quake/) | `!quake` | Three most recent worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
+| [RelayGuard](RelayGuard/) | `!relayguard` | Universal incoming relay-copy suppression for selected linked channels, with owner-only status and counters. |
 | [Tz](Tz/) | `!tz` | Look up a city's local time or convert between cities and IANA time zones. City lookups use Open-Meteo geocoding. |
 | [UnitConvert](UnitConvert/) | `!convert` | Convert temperature, distance, weight, storage sizes, and transfer rates offline. |
 | [URLGuard](URLGuard/) | Automatic link previews | Show page titles and optional Quad9 domain-check tags for links posted in IRC. |
@@ -64,6 +65,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Geomag
 !load HamRadio
 !load Quake
+!load RelayGuard
 !load Tz
 !load UnitConvert
 !load URLGuard
@@ -85,6 +87,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!ham antenna 14.2` | Estimate half-wave dipole and quarter-wave element lengths. |
 | `!ham passes FN31 ISS` | Predict satellite passes (optional Skyfield dependency). |
 | `!quake` | Latest qualifying USGS earthquakes. |
+| `!relayguard status` | Privately show relay duplicate-filter settings and aggregate counters (owner only). |
 | `!tz Knoxville, US` | Current local time in Knoxville. Add a region or country for ambiguous city names. |
 | `!tz Ballarat -> Knoxville` | Current local time in both cities. |
 | `!tz 8pm New York -> London` | Convert 8 PM on the current date in New York. |
@@ -196,6 +199,10 @@ VeriRoute's U.S. current-carrier lookup is available to bot owners by private me
 ```
 
 Live modes send the requested number to the chosen provider. Results come back by IRC notice. Use private messages for sensitive lookups because a number typed into a channel is visible there.
+
+### RelayGuard
+
+No API key or additional dependencies. Filtering is disabled with blank relay settings by default. Configure the internal network names, relay nickname, mirrored nickname suffix and linked channel list before enabling. The filter suppresses relayed channel messages before normal plugin callbacks; see the [RelayGuard guide](RelayGuard/) for setup, scope and logging considerations.
 
 ## Troubleshooting
 
