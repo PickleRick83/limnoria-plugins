@@ -1,11 +1,12 @@
 # Limnoria Plugins
 
-Twenty-six independently installable plugins for Limnoria IRC bots.
+Twenty-seven independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
 | [APIStatus](APIStatus/) | `!apistatus` | Check public API status and latency with APIzone and browse 50 featured services. |
 | [BatchedRSS](BatchedRSS/) | `!batchedrss` | Fetch RSS and Atom feeds and announce headlines in paced batches on configured IRC networks. |
+| [Bible](Bible/) | `!bible` | Offline KJV, WEB and ASV scripture lookup, comparison, search, biblical history, people, places, and opt-in daily verses. |
 | [Cocktail](Cocktail/) | `!cocktail` | Find a recipe by name or get a random recipe from TheCocktailDB. |
 | [CyberWatch](CyberWatch/) | `!cyber` | Defensive vulnerability intelligence: CVE severity, CISA KEV, FIRST EPSS, Debian security and opt-in single-origin advisory alerts. |
 | [DomainWhois](DomainWhois/) | `!dwhois` | Look up public domain registration records using IANA's RDAP directory and registry services. |
@@ -35,7 +36,7 @@ Twenty-six independently installable plugins for Limnoria IRC bots.
 
 - A working [Limnoria bot](https://docs.limnoria.net/use/install.html) and a bot owner account.
 - Python 3.10 or newer, or the higher minimum required by your Limnoria version.
-- Outbound HTTPS for live data lookups. UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
+- Outbound HTTPS for live data lookups. Bible, UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
 - Tz needs an IANA time-zone database. Install your OS's `tzdata` package or install the Python `tzdata` package in the same environment as Limnoria if your OS does not supply the database.
 
 ## Install
@@ -44,11 +45,14 @@ Download the source from **Code → Download ZIP** on GitHub and extract it. Cop
 
 Each folder must remain directly inside a plugin directory. For example, Limnoria should see `plugins/Geomag/plugin.py` and `plugins/Geomag/__init__.py`.
 
+For Bible, run `python3 plugins/Bible/prepare_data.py` from the bot's working directory before loading it. This expands and verifies the bundled offline scripture database without any network request.
+
 Sign in as the bot owner and load the plugins you copied. These examples use `!` as the command prefix. Use the prefix configured on your bot.
 
 ```text
 !load APIStatus
 !load BatchedRSS
+!load Bible
 !load Cocktail
 !load CyberWatch
 !load DomainWhois
@@ -82,6 +86,12 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!apistatus github` | Check GitHub’s API status and response time. |
 | `!apistatus list` | Browse 50 featured services. Use `!more` for page two. |
 | `!batchedrss health` | Show feed health. See the [BatchedRSS guide](BatchedRSS/) for setup and subscription commands. |
+| `!bible John 3:16` | Read scripture in the configured translation. |
+| `!bible compare John 3:16` | Compare KJV, WEB and ASV. |
+| `!bible concordance faith --nt` | Find whole-word matches in the New Testament. |
+| `!bible person Moses` | Explore biblical figures and reading references. |
+| `!bible history` | Browse the biblical history timeline. |
+| `!bible daily` | Read the verse of the UTC day. |
 | `!geomag` | Latest readings from the three observatories. |
 | `!ham` | Solar flux, Kp and current space-weather scales. |
 | `!ham dx 20m CW` | Browse recent DX spots filtered by band and mode. |
@@ -160,6 +170,10 @@ Run the configuration commands as the bot owner in a private message. Use absolu
 FED uses the public U.S. Treasury Fiscal Data API and needs no key or additional Python dependencies. See the [FED guide](FED/) for supported commands, reporting periods and units.
 
 Econ uses the public FRED CSV feed and needs no API key. It saves the last successful download in Limnoria’s data directory for use when the feed is temporarily unavailable.
+
+### Bible
+
+No API key or external service is needed. The bundled scripture database contains KJV, archived WEB and ASV texts. Run `python3 plugins/Bible/prepare_data.py` once to expand and verify the local database from the included archive. Daily announcements are disabled by default and owner-controlled; choose one origin per linked channel. See the [Bible guide](Bible/) for commands, data provenance, edition notes and configuration.
 
 ### Cocktail
 
