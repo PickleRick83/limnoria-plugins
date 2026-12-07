@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Twenty-seven independently installable plugins for Limnoria IRC bots.
+Twenty-eight independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Twenty-seven independently installable plugins for Limnoria IRC bots.
 | [OpenRouterAI](OpenRouterAI/) | `!ai` | Conversational AI via OpenRouter with free-model selection, conversation memory, configurable reply length and optional nickname-addressed chat. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
 | [Quake](Quake/) | `!quake` | Three most recent worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
+| [QuizArena](QuizArena/) | `!quiz` | Offline multiplayer trivia with 10,000 questions, 25 categories, two progressive hints, direct chat answers, team and solo modes, persistent rankings, and optional shared relay games. |
 | [RelayGuard](RelayGuard/) | `!relayguard` | Universal incoming relay-copy suppression for selected linked channels, with owner-only status and counters. |
 | [Tz](Tz/) | `!tz` | Look up a city's local time or convert between cities and IANA time zones. City lookups use Open-Meteo geocoding. |
 | [UnitConvert](UnitConvert/) | `!convert` | Convert temperature, distance, weight, storage sizes, and transfer rates offline. |
@@ -36,7 +37,7 @@ Twenty-seven independently installable plugins for Limnoria IRC bots.
 
 - A working [Limnoria bot](https://docs.limnoria.net/use/install.html) and a bot owner account.
 - Python 3.10 or newer, or the higher minimum required by your Limnoria version.
-- Outbound HTTPS for live data lookups. Bible, UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
+- Outbound HTTPS for live data lookups. Bible, QuizArena, UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
 - Tz needs an IANA time-zone database. Install your OS's `tzdata` package or install the Python `tzdata` package in the same environment as Limnoria if your OS does not supply the database.
 
 ## Install
@@ -71,6 +72,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Geomag
 !load HamRadio
 !load Quake
+!load QuizArena
 !load RelayGuard
 !load Tz
 !load UnitConvert
@@ -99,6 +101,11 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!ham antenna 14.2` | Estimate half-wave dipole and quarter-wave element lengths. |
 | `!ham passes FN31 ISS` | Predict satellite passes (optional Skyfield dependency). |
 | `!quake` | Latest qualifying USGS earthquakes. |
+| `!quiz start` | Start a multiplayer trivia game and answer directly in chat without a command prefix. |
+| `!quiz start science 10` | Play ten questions in the Science category. |
+| `!quiz hint` | Reveal the next available hint. |
+| `!quiz leaderboard` | Show persistent player rankings. |
+| `!quiz bank` | Show the size of the offline question bank. |
 | `!relayguard status` | Privately show relay duplicate-filter settings and aggregate counters (owner only). |
 | `!tz Knoxville, US` | Current local time in Knoxville. Add a region or country for ambiguous city names. |
 | `!tz Ballarat -> Knoxville` | Current local time in both cities. |
@@ -225,6 +232,10 @@ VeriRoute's U.S. current-carrier lookup is available to bot owners by private me
 
 Live modes send the requested number to the chosen provider. Results come back by IRC notice. Use private messages for sensitive lookups because a number typed into a channel is visible there.
 
+### QuizArena
+
+No API key or additional dependencies. The bundled 10,000-question bank works offline; daily challenges are opt-in. Before playing on flood-sensitive networks, configure Limnoria's normal message queue with `!config supybot.protocols.irc.throttleTime 2.0` (a bot-wide setting). See the [QuizArena guide](QuizArena/) for game modes, relay settings, timing and the [question data attribution](QuizArena/QUESTION-SOURCES.md).
+
 ### RelayGuard
 
 No API key or additional dependencies. Filtering is disabled with blank relay settings by default. Configure the internal network names, relay nickname, mirrored nickname suffix and linked channel list before enabling. The filter suppresses relayed channel messages before normal plugin callbacks; see the [RelayGuard guide](RelayGuard/) for setup, scope and logging considerations.
@@ -240,4 +251,4 @@ When reporting a problem, include the plugin name, the command you tried, your P
 
 ## License
 
-Most plugins use the [MIT license](LICENSE). [BatchedRSS](BatchedRSS/LICENSE) and [FluxWeather](FluxWeather/LICENSE) retain their upstream BSD 3-Clause licenses. [URLGuard](URLGuard/#attribution) includes upstream code by Barry Suridge redistributed with permission. Data providers publish their own terms for their services and data.
+Most plugins use the [MIT license](LICENSE). [BatchedRSS](BatchedRSS/LICENSE) and [FluxWeather](FluxWeather/LICENSE) retain their upstream BSD 3-Clause licenses. [URLGuard](URLGuard/#attribution) includes upstream code by Barry Suridge redistributed with permission. Data providers publish their own terms for their services and data. QuizArena's adapted OpenTriviaQA question data is licensed separately under CC BY-SA 4.0; see [question sources](QuizArena/QUESTION-SOURCES.md).
