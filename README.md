@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Twenty-eight independently installable plugins for Limnoria IRC bots.
+Twenty-nine independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Twenty-eight independently installable plugins for Limnoria IRC bots.
 | [Cocktail](Cocktail/) | `!cocktail` | Find a recipe by name or get a random recipe from TheCocktailDB. |
 | [CyberWatch](CyberWatch/) | `!cyber` | Defensive vulnerability intelligence: CVE severity, CISA KEV, FIRST EPSS, Debian security and opt-in single-origin advisory alerts. |
 | [DomainWhois](DomainWhois/) | `!dwhois` | Look up public domain registration records using IANA's RDAP directory and registry services. |
+| [DuckMarsh](DuckMarsh/) | `!duck`, `!bang`, `!photo`, `!rescue`, `!shop` | Original multiplayer arcade wildlife game with automatic random encounters, virtual XP and coins, equipment, weather, daily challenges, persistent rankings and shared relay support. |
 | [Econ](Econ/) | `!econ` | Look up the latest or historical U.S. GDP, inflation, and jobs figures from FRED. |
 | [EIA](EIA/) | `!eia`, `!petro`, `!electric`, `!grid` | U.S. petroleum and electricity statistics, weekly crude data, international JODI oil statistics, and optional live grid operator data. |
 | [Evil](Evil/) | `!evil` | Post a random English roast from Evil Insult Generator, with built-in fallback lines. |
@@ -37,7 +38,7 @@ Twenty-eight independently installable plugins for Limnoria IRC bots.
 
 - A working [Limnoria bot](https://docs.limnoria.net/use/install.html) and a bot owner account.
 - Python 3.10 or newer, or the higher minimum required by your Limnoria version.
-- Outbound HTTPS for live data lookups. Bible, QuizArena, UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
+- Outbound HTTPS for live data lookups. Bible, DuckMarsh, QuizArena, UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
 - Tz needs an IANA time-zone database. Install your OS's `tzdata` package or install the Python `tzdata` package in the same environment as Limnoria if your OS does not supply the database.
 
 ## Install
@@ -57,6 +58,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Cocktail
 !load CyberWatch
 !load DomainWhois
+!load DuckMarsh
 !load Econ
 !load EIA
 !load FED
@@ -128,6 +130,11 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!cyber debian trixie openssl` | Review Debian package security status. |
 | `!cyber alerts status` | Privately check opt-in alert settings (owner only). |
 | `/msg YourBot cyber alerts on #example` | Enable alerts via an owner-only private message on the destination network. |
+| `!duck start` | An origin channel operator or bot owner enables random wildlife encounters. |
+| `!bang` | Attempt to catch a duck during an active encounter. |
+| `!photo` / `!rescue` | Interact with special wildlife encounters. |
+| `!shop guns` | List all available virtual accessories (no pagination). |
+| `!duck top` | Show persistent XP rankings. |
 | `!dwhois example.com` | Look up available public RDAP details. |
 | `!econ` | Show the latest real GDP, CPI, unemployment, and payroll figures. |
 | `!econ gdp 2024-Q2` | Show real GDP and annualized quarterly growth for the specified quarter. |
@@ -193,6 +200,10 @@ The built-in TheCocktailDB key `1` is for development or educational use. For ot
 ### CyberWatch
 
 No API key is required for basic lookups. An optional NVD key can be saved in a mode-600 file in the bot data directory and configured via `supybot.plugins.CyberWatch.nvdKeyFile`. Scheduled security announcements are disabled by default; enable them on one origin network per linked channel. Owners can administer a specified channel via private messages starting with v1.0.1. See the [CyberWatch guide](CyberWatch/) for commands, rate limits and persistent alert settings.
+
+### DuckMarsh
+
+No API key or extra dependencies. Automatic encounters are disabled until an operator or owner starts the game. On flood-sensitive networks use Limnoria's bot-wide queue throttle, for example `!config supybot.protocols.irc.throttleTime 2.0`. See the [DuckMarsh guide](DuckMarsh/) for gameplay, complete shop catalog, channel-scoped `!reload`, timers, relay settings and upgrade instructions.
 
 ### EIA
 
