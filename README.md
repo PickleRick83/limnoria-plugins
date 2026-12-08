@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Twenty-nine independently installable plugins for Limnoria IRC bots.
+Thirty independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -19,13 +19,17 @@ Twenty-nine independently installable plugins for Limnoria IRC bots.
 | [FluxWeather](FluxWeather/) | `!w`, `!fc`, `!hfc`, `!aq`, `!sun`, `!alerts` | Weather, forecasts, air quality, daylight, and U.S. NOAA/NWS alerts. |
 | [Geomag](Geomag/) | `!geomag` | Latest total magnetic field strength in nT and observation time in UTC for Boulder (BOU), Belsk (BEL), and Canberra (CNB), via the British Geological Survey's INTERMAGNET data service. |
 | [HamRadio](HamRadio/) | `!ham` | Amateur radio tools: solar and HF conditions, DX/POTA/SOTA spots, digital reception reports, satellite orbits and optional pass predictions, callsigns, and antenna/grid calculators. |
+| [HistoryNow](HistoryNow/) | `!history` | Offline historical events for today or a chosen calendar date, with two events per day and linked source attribution. |
 | [Lotto](Lotto/) | `!lotto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
 | [Markets](Markets/) | `!stock`, `!market`, `!markets`, `!futures` | Stock quotes, indexes, and U.S. equity index futures. |
 | [NetPrivacy](NetPrivacy/) | `!netpriv` | Public IPv4/IPv6 metadata, domain resolution and DNS records, optional private NOTICE delivery and a private email self-check link. |
 | [OilAndMiles](OilAndMiles/) | `!car` | Look up trouble codes, coolant specs, prices for individual repair jobs, warranty programs, owner complaints, and U.S. recalls. |
 | [OpenRouterAI](OpenRouterAI/) | `!ai` | Conversational AI via OpenRouter with free-model selection, conversation memory, configurable reply length and optional nickname-addressed chat. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
-| [Quake](Quake/) | `!quake` | Three most recent worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
+| [Quake](Quake/) | `!history` | Show two historical events for today's date. |
+| `!history July 4` | Show events for a named calendar date. |
+| `!history 02-29` | Show events for leap day. |
+| `!quake` | Three most recent worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
 | [QuizArena](QuizArena/) | `!quiz` | Offline multiplayer trivia with 10,000 questions, 25 categories, two progressive hints, direct chat answers, team and solo modes, persistent rankings, and optional shared relay games. |
 | [RelayGuard](RelayGuard/) | `!relayguard` | Universal incoming relay-copy suppression for selected linked channels, with owner-only status and counters. |
 | [Tz](Tz/) | `!tz` | Look up a city's local time or convert between cities and IANA time zones. City lookups use Open-Meteo geocoding. |
@@ -38,7 +42,7 @@ Twenty-nine independently installable plugins for Limnoria IRC bots.
 
 - A working [Limnoria bot](https://docs.limnoria.net/use/install.html) and a bot owner account.
 - Python 3.10 or newer, or the higher minimum required by your Limnoria version.
-- Outbound HTTPS for live data lookups. Bible, DuckMarsh, QuizArena, UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
+- Outbound HTTPS for live data lookups. Bible, DuckMarsh, HistoryNow, QuizArena, UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
 - Tz needs an IANA time-zone database. Install your OS's `tzdata` package or install the Python `tzdata` package in the same environment as Limnoria if your OS does not supply the database.
 
 ## Install
@@ -73,6 +77,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load PhoneLookup
 !load Geomag
 !load HamRadio
+!load HistoryNow
 !load Quake
 !load QuizArena
 !load RelayGuard
@@ -213,6 +218,10 @@ Register for an [EIA Open Data API key](https://www.eia.gov/opendata/). Store it
 
 No API key required. For optional ISS position and satellite pass predictions, install `skyfield` in the same Python environment as Limnoria (`python -m pip install skyfield`, or `pipx inject limnoria skyfield` for a pipx installation). Other commands need only the standard library. See the [HamRadio guide](HamRadio/) for command syntax, provider limits and relay configuration.
 
+### HistoryNow
+
+No API key or additional dependencies. The bundled calendar contains 732 events across all 366 calendar dates. See the [HistoryNow guide](HistoryNow/) for date lookup syntax, dataset refresh instructions, and CC BY-SA 4.0 attribution.
+
 ### NetPrivacy
 
 NetPrivacy uses the keyless HackMyIP API for noncommercial IP metadata and public DNS records. Before loading, configure `netprivacy-protected.txt` in the bot's data directory with all public server addresses, one per line. See the [NetPrivacy guide](NetPrivacy/) for the setup, approximate geolocation limits, relay settings and private email self-check command.
@@ -262,4 +271,4 @@ When reporting a problem, include the plugin name, the command you tried, your P
 
 ## License
 
-Most plugins use the [MIT license](LICENSE). [BatchedRSS](BatchedRSS/LICENSE) and [FluxWeather](FluxWeather/LICENSE) retain their upstream BSD 3-Clause licenses. [URLGuard](URLGuard/#attribution) includes upstream code by Barry Suridge redistributed with permission. Data providers publish their own terms for their services and data. QuizArena's adapted OpenTriviaQA question data is licensed separately under CC BY-SA 4.0; see [question sources](QuizArena/QUESTION-SOURCES.md).
+Most plugins use the [MIT license](LICENSE). [BatchedRSS](BatchedRSS/LICENSE) and [FluxWeather](FluxWeather/LICENSE) retain their upstream BSD 3-Clause licenses. [URLGuard](URLGuard/#attribution) includes upstream code by Barry Suridge redistributed with permission. Data providers publish their own terms for their services and data. QuizArena's adapted OpenTriviaQA question data is licensed separately under CC BY-SA 4.0; see [question sources](QuizArena/QUESTION-SOURCES.md). HistoryNow's Wikipedia-derived historical event data is also licensed separately under CC BY-SA 4.0; see [data attribution](HistoryNow/DATA-LICENSE.md).
