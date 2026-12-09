@@ -1,12 +1,13 @@
 # Limnoria Plugins
 
-Thirty independently installable plugins for Limnoria IRC bots.
+Thirty-one independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
 | [APIStatus](APIStatus/) | `!apistatus` | Check public API status and latency with APIzone and browse 50 featured services. |
 | [BatchedRSS](BatchedRSS/) | `!batchedrss` | Fetch RSS and Atom feeds and announce headlines in paced batches on configured IRC networks. |
 | [Bible](Bible/) | `!bible` | Offline KJV, WEB and ASV scripture lookup, comparison, search, biblical history, people, places, and opt-in daily verses. |
+| [CinemaDB](CinemaDB/) | `!movie`, `!tv`, `!cinema` | Live movie and television metadata, IMDb ratings and title links, cast, awards, box office, seasons and episodes via OMDb; no local result storage. |
 | [Cocktail](Cocktail/) | `!cocktail` | Find a recipe by name or get a random recipe from TheCocktailDB. |
 | [CyberWatch](CyberWatch/) | `!cyber` | Defensive vulnerability intelligence: CVE severity, CISA KEV, FIRST EPSS, Debian security and opt-in single-origin advisory alerts. |
 | [DomainWhois](DomainWhois/) | `!dwhois` | Look up public domain registration records using IANA's RDAP directory and registry services. |
@@ -59,6 +60,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load APIStatus
 !load BatchedRSS
 !load Bible
+!load CinemaDB
 !load Cocktail
 !load CyberWatch
 !load DomainWhois
@@ -128,6 +130,12 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!volcano Mount Fuji` | Look up a volcano by name. A six-digit Smithsonian volcano number also works. |
 | `!whoalerts` | Show the three latest WHO bulletins. |
 | `!whoalerts 1` | Show the first bulletin and its direct link. Choose an item from 1 to 3. |
+| `!movie Interstellar` | Live movie details, ratings, credits and plot. |
+| `!movie search Batman --page 2` | Search movies by title, with IMDb identifiers. |
+| `!tv Breaking Bad` | Series information and available season count. |
+| `!tv season Breaking Bad 1` | Browse available episodes. |
+| `!tv episode Breaking Bad 1 1` | Look up an individual episode. |
+| `!cinema status` | Check OMDb API access. |
 | `!cocktail margarita` | Show a recipe or a list of matching names. |
 | `!cocktail random` | Show a random recipe. |
 | `!cyber cve CVE-2021-44228` | View CVE details, severity, KEV and EPSS information. |
@@ -193,6 +201,10 @@ Econ uses the public FRED CSV feed and needs no API key. It saves the last succe
 ### Bible
 
 No API key or external service is needed. The bundled scripture database contains KJV, archived WEB and ASV texts. Run `python3 plugins/Bible/prepare_data.py` once to expand and verify the local database from the included archive. Daily announcements are disabled by default and owner-controlled; choose one origin per linked channel. See the [Bible guide](Bible/) for commands, data provenance, edition notes and configuration.
+
+### CinemaDB
+
+Register for an [OMDb API key](https://www.omdbapi.com/apikey.aspx) and store it in the bot's configured data directory as `cinema-omdb.key`, readable only by the bot service account (`chmod 600`). The plugin queries OMDb over HTTPS, never caches or stores movie records, and provides IMDb ratings and links when available. See the [CinemaDB guide](CinemaDB/) for all commands, private notices, flood protection, relay settings and provider attribution.
 
 ### Cocktail
 
