@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Thirty-one independently installable plugins for Limnoria IRC bots.
+Thirty-two independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ Thirty-one independently installable plugins for Limnoria IRC bots.
 | [Bible](Bible/) | `!bible` | Offline KJV, WEB and ASV scripture lookup, comparison, search, biblical history, people, places, and opt-in daily verses. |
 | [CinemaDB](CinemaDB/) | `!movie`, `!tv`, `!cinema` | Live movie and television metadata, IMDb ratings and title links, cast, awards, box office, seasons and episodes via OMDb; no local result storage. |
 | [Cocktail](Cocktail/) | `!cocktail` | Find a recipe by name or get a random recipe from TheCocktailDB. |
+| [CTCPQuery](CTCPQuery/) | `!version`, `!ping` | Query another IRC user's CTCP VERSION response or measure CTCP PING round-trip time. |
 | [CyberWatch](CyberWatch/) | `!cyber` | Defensive vulnerability intelligence: CVE severity, CISA KEV, FIRST EPSS, Debian security and opt-in single-origin advisory alerts. |
 | [DomainWhois](DomainWhois/) | `!dwhois` | Look up public domain registration records using IANA's RDAP directory and registry services. |
 | [DuckMarsh](DuckMarsh/) | `!duck`, `!bang`, `!photo`, `!rescue`, `!shop` | Original multiplayer arcade wildlife game with automatic random encounters, virtual XP and coins, equipment, weather, daily challenges, persistent rankings and shared relay support. |
@@ -62,6 +63,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Bible
 !load CinemaDB
 !load Cocktail
+!load CTCPQuery
 !load CyberWatch
 !load DomainWhois
 !load DuckMarsh
@@ -138,6 +140,8 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!cinema status` | Check OMDb API access. |
 | `!cocktail margarita` | Show a recipe or a list of matching names. |
 | `!cocktail random` | Show a random recipe. |
+| `!version Nick` | Request the target user's CTCP client version. |
+| `!ping Nick` | Measure the target user's CTCP PING round-trip time. |
 | `!cyber cve CVE-2021-44228` | View CVE details, severity, KEV and EPSS information. |
 | `!cyber kev` | Browse recent known exploited vulnerabilities. |
 | `!cyber debian trixie openssl` | Review Debian package security status. |
