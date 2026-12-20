@@ -28,10 +28,7 @@ Thirty-two independently installable plugins for Limnoria IRC bots.
 | [OilAndMiles](OilAndMiles/) | `!car` | Look up trouble codes, coolant specs, prices for individual repair jobs, warranty programs, owner complaints, and U.S. recalls. |
 | [OpenRouterAI](OpenRouterAI/) | `!ai` | Conversational AI via OpenRouter with free-model selection, conversation memory, configurable reply length and optional nickname-addressed chat. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
-| [Quake](Quake/) | `!history` | Show two historical events for today's date. |
-| `!history July 4` | Show events for a named calendar date. |
-| `!history 02-29` | Show events for leap day. |
-| `!quake` | Three most recent worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
+| [Quake](Quake/) | `!quake` | Show the three latest worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
 | [QuizArena](QuizArena/) | `!quiz` | Offline multiplayer trivia with 10,000 questions, 25 categories, two progressive hints, direct chat answers, team and solo modes, persistent rankings, and optional shared relay games. |
 | [RelayGuard](RelayGuard/) | `!relayguard` | Universal incoming relay-copy suppression for selected linked channels, with owner-only status and counters. |
 | [Tz](Tz/) | `!tz` | Look up a city's local time or convert between cities and IANA time zones. City lookups use Open-Meteo geocoding. |
