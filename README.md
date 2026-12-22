@@ -1,10 +1,11 @@
 # Limnoria Plugins
 
-Thirty-three independently installable plugins for Limnoria IRC bots.
+Thirty-five independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
 | [APIStatus](APIStatus/) | `!apistatus` | Check public API status and latency with APIzone and browse 50 featured services. |
+| [AutoOper](AutoOper/) | Automatic OPER login | Authenticate as an IRC operator after SASL on one configured TLS network, with a private local credential file. |
 | [BatchedRSS](BatchedRSS/) | `!batchedrss` | Fetch RSS and Atom feeds and announce headlines in paced batches on configured IRC networks. |
 | [Bible](Bible/) | `!bible` | Offline KJV, WEB and ASV scripture lookup, comparison, search, biblical history, people, places, and opt-in daily verses. |
 | [CinemaDB](CinemaDB/) | `!movie`, `!tv`, `!cinema` | Live movie and television metadata, IMDb ratings and title links, cast, awards, box office, seasons and episodes via OMDb; no local result storage. |
@@ -25,6 +26,7 @@ Thirty-three independently installable plugins for Limnoria IRC bots.
 | [Lotto](Lotto/) | `!lotto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
 | [Markets](Markets/) | `!stock`, `!market`, `!markets`, `!futures` | Stock quotes, indexes, and U.S. equity index futures. |
 | [NetPrivacy](NetPrivacy/) | `!netpriv` | Public IPv4/IPv6 metadata, domain resolution and DNS records, optional private NOTICE delivery and a private email self-check link. |
+| [NetworkEnforcer](NetworkEnforcer/) | `!enforcer` | Supervised IRC network moderation, flood/spam alerts, whitelist/blacklist, staff roles, policy controls and SQLite audit history. |
 | [OfflineTell](OfflineTell/) | `!tell`, `!tellhere`, `!untell` | Queue a private notice or a channel message for the next time a nickname joins or speaks. |
 | [OilAndMiles](OilAndMiles/) | `!car` | Look up trouble codes, coolant specs, prices for individual repair jobs, warranty programs, owner complaints, and U.S. recalls. |
 | [OpenRouterAI](OpenRouterAI/) | `!ai` | Conversational AI via OpenRouter with free-model selection, conversation memory, configurable reply length and optional nickname-addressed chat. |
@@ -57,6 +59,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 
 ```text
 !load APIStatus
+!load AutoOper
 !load BatchedRSS
 !load Bible
 !load CinemaDB
@@ -74,6 +77,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Lotto
 !load Markets
 !load NetPrivacy
+!load NetworkEnforcer
 !load OfflineTell
 !load OilAndMiles
 !load OpenRouterAI
@@ -275,6 +279,10 @@ No API key or additional dependencies. The bundled 10,000-question bank works of
 ### RelayGuard
 
 No API key or additional dependencies. Filtering is disabled with blank relay settings by default. Configure the internal network names, relay nickname, mirrored nickname suffix and linked channel list before enabling. The filter suppresses relayed channel messages before normal plugin callbacks; see the [RelayGuard guide](RelayGuard/) for setup, scope and logging considerations.
+
+### AutoOper and NetworkEnforcer
+
+These administrative plugins are disabled until configured for an explicitly selected network. Use verified TLS, SASL and a private mode-600 credential file; do not put credentials into IRC commands or Git. Network enforcement starts in monitor mode. Read the [AutoOper guide](AutoOper/) and [NetworkEnforcer guide](NetworkEnforcer/) before activating either plugin. The consolidated 1.0.0 public build has offline tests but requires live acceptance testing on your IRCd and services.
 
 ## Troubleshooting
 
