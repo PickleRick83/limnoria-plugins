@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Thirty-two independently installable plugins for Limnoria IRC bots.
+Thirty-three independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Thirty-two independently installable plugins for Limnoria IRC bots.
 | [Lotto](Lotto/) | `!lotto` | Show the latest published Mega Millions and Powerball draws from NY Open Data. |
 | [Markets](Markets/) | `!stock`, `!market`, `!markets`, `!futures` | Stock quotes, indexes, and U.S. equity index futures. |
 | [NetPrivacy](NetPrivacy/) | `!netpriv` | Public IPv4/IPv6 metadata, domain resolution and DNS records, optional private NOTICE delivery and a private email self-check link. |
+| [OfflineTell](OfflineTell/) | `!tell`, `!tellhere`, `!untell` | Queue a private notice or a channel message for the next time a nickname joins or speaks. |
 | [OilAndMiles](OilAndMiles/) | `!car` | Look up trouble codes, coolant specs, prices for individual repair jobs, warranty programs, owner complaints, and U.S. recalls. |
 | [OpenRouterAI](OpenRouterAI/) | `!ai` | Conversational AI via OpenRouter with free-model selection, conversation memory, configurable reply length and optional nickname-addressed chat. |
 | [PhoneLookup](PhoneLookup/) | `!phone` | Show offline numbering-plan metadata by IRC notice, with optional live providers. |
@@ -41,7 +42,7 @@ Thirty-two independently installable plugins for Limnoria IRC bots.
 
 - A working [Limnoria bot](https://docs.limnoria.net/use/install.html) and a bot owner account.
 - Python 3.10 or newer, or the higher minimum required by your Limnoria version.
-- Outbound HTTPS for live data lookups. Bible, DuckMarsh, HistoryNow, QuizArena, UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
+- Outbound HTTPS for live data lookups. Bible, DuckMarsh, HistoryNow, OfflineTell, QuizArena, UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
 - Tz needs an IANA time-zone database. Install your OS's `tzdata` package or install the Python `tzdata` package in the same environment as Limnoria if your OS does not supply the database.
 
 ## Install
@@ -73,6 +74,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Lotto
 !load Markets
 !load NetPrivacy
+!load OfflineTell
 !load OilAndMiles
 !load OpenRouterAI
 !load PhoneLookup
@@ -93,6 +95,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 
 | Command | Result |
 | --- | --- |
+| `!tell Alex The build is ready` | Deliver a NOTICE on the same network. The request is public in a channel. See [OfflineTell](OfflineTell/) for private submission and command conflicts. |
 | `!apistatus github` | Check GitHub’s API status and response time. |
 | `!apistatus list` | Browse 50 featured services. Use `!more` for page two. |
 | `!batchedrss health` | Show feed health. See the [BatchedRSS guide](BatchedRSS/) for setup and subscription commands. |
