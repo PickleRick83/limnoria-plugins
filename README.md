@@ -35,8 +35,7 @@ Thirty-seven independently installable plugins for Limnoria IRC bots.
 | [QuizArena](QuizArena/) | `!quiz` | Offline multiplayer trivia with 10,000 questions, 25 categories, two progressive hints, direct chat answers, team and solo modes, persistent rankings, and optional shared relay games. |
 | [RelayGuard](RelayGuard/) | `!relayguard` | Universal incoming relay-copy suppression for selected linked channels, with owner-only status and counters. |
 | [SantaRoast](SantaRoast/) | `!santaroast` | Offline playful Christmas and technical roasts with 1,200 combinations, festive IRC colors, cooldowns, opt-outs and persistent statistics. |
-| [SantaTracker](SantaTracker/) | `!santaroast tech Nick` | Give a present channel member a playful technical Christmas roast. See [SantaRoast](SantaRoast/) for categories, opt-outs and statistics. |
-| `!santa` | Offline fictional Christmas Eve Santa tracker with 73 locations, festive IRC colors, non-repeating updates and a 5 AM EST homecoming. |
+| [SantaTracker](SantaTracker/) | `!santa` | Offline fictional Christmas Eve Santa tracker with 73 locations, festive IRC colors, non-repeating updates and a 5 AM EST homecoming. |
 | [Tz](Tz/) | `!tz` | Look up a city's local time or convert between cities and IANA time zones. City lookups use Open-Meteo geocoding. |
 | [UnitConvert](UnitConvert/) | `!convert` | Convert temperature, distance, weight, storage sizes, and transfer rates offline. |
 | [URLGuard](URLGuard/) | Automatic link previews | Show page titles and optional Quad9 domain-check tags for links posted in IRC. |
@@ -126,6 +125,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!quiz hint` | Reveal the next available hint. |
 | `!quiz leaderboard` | Show persistent player rankings. |
 | `!quiz bank` | Show the size of the offline question bank. |
+| `!santaroast tech Nick` | Give a present channel member a playful technical Christmas roast. See [SantaRoast](SantaRoast/) for categories, opt-outs and statistics. |
 | `!santa` | Track Santa's imaginary Christmas preparations, worldwide journey, or return to the North Pole. |
 | `!relayguard status` | Privately show relay duplicate-filter settings and aggregate counters (owner only). |
 | `!tz Knoxville, US` | Current local time in Knoxville. Add a region or country for ambiguous city names. |
