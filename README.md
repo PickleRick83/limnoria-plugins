@@ -1,6 +1,6 @@
 # Limnoria Plugins
 
-Thirty-five independently installable plugins for Limnoria IRC bots.
+Thirty-six independently installable plugins for Limnoria IRC bots.
 
 | Plugin | Command | What it does |
 | --- | --- | --- |
@@ -34,6 +34,7 @@ Thirty-five independently installable plugins for Limnoria IRC bots.
 | [Quake](Quake/) | `!quake` | Show the three latest worldwide earthquakes of magnitude 1.0 or higher from USGS, with magnitude, location, and UTC time. |
 | [QuizArena](QuizArena/) | `!quiz` | Offline multiplayer trivia with 10,000 questions, 25 categories, two progressive hints, direct chat answers, team and solo modes, persistent rankings, and optional shared relay games. |
 | [RelayGuard](RelayGuard/) | `!relayguard` | Universal incoming relay-copy suppression for selected linked channels, with owner-only status and counters. |
+| [SantaTracker](SantaTracker/) | `!santa` | Offline fictional Christmas Eve Santa tracker with 73 locations, festive IRC colors, non-repeating updates and a 5 AM EST homecoming. |
 | [Tz](Tz/) | `!tz` | Look up a city's local time or convert between cities and IANA time zones. City lookups use Open-Meteo geocoding. |
 | [UnitConvert](UnitConvert/) | `!convert` | Convert temperature, distance, weight, storage sizes, and transfer rates offline. |
 | [URLGuard](URLGuard/) | Automatic link previews | Show page titles and optional Quad9 domain-check tags for links posted in IRC. |
@@ -44,8 +45,8 @@ Thirty-five independently installable plugins for Limnoria IRC bots.
 
 - A working [Limnoria bot](https://docs.limnoria.net/use/install.html) and a bot owner account.
 - Python 3.10 or newer, or the higher minimum required by your Limnoria version.
-- Outbound HTTPS for live data lookups. Bible, DuckMarsh, HistoryNow, OfflineTell, QuizArena, UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
-- Tz needs an IANA time-zone database. Install your OS's `tzdata` package or install the Python `tzdata` package in the same environment as Limnoria if your OS does not supply the database.
+- Outbound HTTPS for live data lookups. Bible, DuckMarsh, HistoryNow, OfflineTell, QuizArena, SantaTracker, UnitConvert and PhoneLookup's basic lookup run offline. See the provider setup below for API keys.
+- Tz and SantaTracker need an IANA time-zone database. Install your OS's `tzdata` package or install the Python `tzdata` package in the same environment as Limnoria if your OS does not supply the database.
 
 ## Install
 
@@ -88,6 +89,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 !load Quake
 !load QuizArena
 !load RelayGuard
+!load SantaTracker
 !load Tz
 !load UnitConvert
 !load URLGuard
@@ -121,6 +123,7 @@ Sign in as the bot owner and load the plugins you copied. These examples use `!`
 | `!quiz hint` | Reveal the next available hint. |
 | `!quiz leaderboard` | Show persistent player rankings. |
 | `!quiz bank` | Show the size of the offline question bank. |
+| `!santa` | Track Santa's imaginary Christmas preparations, worldwide journey, or return to the North Pole. |
 | `!relayguard status` | Privately show relay duplicate-filter settings and aggregate counters (owner only). |
 | `!tz Knoxville, US` | Current local time in Knoxville. Add a region or country for ambiguous city names. |
 | `!tz Ballarat -> Knoxville` | Current local time in both cities. |
